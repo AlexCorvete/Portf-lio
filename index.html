@@ -1,220 +1,354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PortfolioAlexCorvete</title>
-</head>
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-    *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Poppins', sans-serif;
-    }    
-    a{
-        color: white;
-        text-decoration: none;
-    }
-    .navbar{
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 25px 9%;        
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        z-index: 100;
-        visibility: hidden;
-        opacity: 0;
-        animation: show-content 1.5s linear forwards;
-        animation-delay: 1.2s;
-    }
-    @keyframes show-content {
-        100% {
-            visibility: visible;
-            opacity: 1;
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
-    }
-    .navbar .logo{
-        font-size: 30px;
-        font-weight: 700;
-        color: #ff073a;
-    }
-    .navbar ul{
-        display: flex;        
-    }
-    .navbar ul li{
-        list-style: none;
-        margin-left: 35px;
-    }
-    .navbar ul li a {
-        font-size: 20px;
-        font-weight: 500;
-        transition: .5s;
-    }
-    .navbar ul li:hover a,
-    .navbar ul li.active a{
-        color: #ff073a;
-    }
-    .home{
-        display: flex;
-        align-items: center;
-        gap: 50px;
-        height: 100vh;
-        padding: 60px 9% 0;
-        color: white;
-        visibility: hidden;
-        opacity: 0;
-        animation: show-content 1.5s linear forwards;
-        animation-delay: 1s;
-    }
-    .home-info h1{
-        font-size: 55px;
-        color: #ff073a;
-    }
-    .home-info h2{
-        font-size: 32px;
-        margin-top: -10px;
-    }
-    .home-img .img-box{
-        position: relative;
-        width: 32vw;
-        height: 32vw;
-        border-radius: 50%;
-        padding: 5px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-    }
-    .home-img .img-box::before,
-    .home-img .img-box::after {
-        content: '';
-        position: absolute;
-        width: 500px;
-        height: 500px;
-        background: conic-gradient(transparent, transparent, transparent, #ff073a);
-        transform: rotate(0deg);
-        animation: rotate-border 10s linear infinite;
-    }
-    .home-img .img-box::after{
-        animation-delay: -5s;
-    }
-    @keyframes rotate-border{
-        100% {
-            transform: rotate(360deg);
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-    }
-    .home-img .img-box .img-item {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        background: #000000;
-        border-radius: 50%;
-        border: 1px solid #000000;
-        display: flex;
-        justify-content: center;
-        z-index: 1;
-        overflow: hidden;
-    }
-    .home-img .img-box .img-item img {
-        position: absolute;
-        top: 15px;
-        display: block;
-        width: 180%;
-        object-fit: cover;
-        mix-blend-mode: lighten;
-    }
-    .bars-animation{
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        z-index: -1;
-    }
-    .bars-animation .bar{
-        width: 100%;
-        height: 100%;
-        background: #000000;        
-        transform: translateY(-100%);
-        animation: show-bars .5s ease-in-out forwards;
-        animation-delay: calc(.1s * var(--i));
-    }
-    @keyframes show-bars {
-        100% {
-            transform: translateY(0%);
+
+        a {
+            color: #ffffff;
+            text-decoration: none;
         }
-    }
-    /* Responsividade para Tablets e Celulares */
-    @media (max-width: 768px) {
+
         .navbar {
-            padding: 15px 5%;
-            flex-direction: column;
-            gap: 10px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            padding: 25px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes show-content {
+            100% {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+
+        .navbar .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ff073a;
+            white-space: nowrap;
         }
 
         .navbar ul {
-            flex-wrap: wrap;
-            justify-content: center;
+            display: flex;
+            align-items: center;
         }
 
         .navbar ul li {
-            margin: 5px 10px;
+            list-style: none;
+            margin-left: 24px;
+            white-space: nowrap;
         }
 
         .navbar ul li a {
-            font-size: 16px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: .35s;
+        }
+
+        .navbar ul li:hover a,
+        .navbar ul li.active a {
+            color: #ff073a;
         }
 
         .home {
-            flex-direction: column-reverse;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 5% 20px;
-            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 100vh;
+            padding: 80px 9% 40px;
+            color: #ffffff;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-delay: 1s;
         }
 
         .home-info h1 {
-            font-size: 35px;
+            font-size: 55px;
+            color: #ff073a;
+            line-height: 1.15;
         }
 
         .home-info h2 {
-            font-size: 22px;
+            font-size: 32px;
+            font-weight: 500;
+            margin-top: 6px;
         }
 
         .home-img .img-box {
-            width: 250px;
-            height: 250px;
-            margin-bottom: 20px;
+            position: relative;
+            width: 32vw;
+            height: 32vw;
+            max-width: 420px;
+            max-height: 420px;
+            border-radius: 50%;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
         }
-    }
 
-    /* Ajuste fino para celulares muito pequenos */
-    @media (max-width: 450px) {
-        .navbar .logo {
-            font-size: 24px;
+        .home-img .img-box::before,
+        .home-img .img-box::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: conic-gradient(transparent, transparent, transparent, #ff073a);
+            transform: rotate(0deg);
+            animation: rotate-border 10s linear infinite;
         }
-        
-        .navbar ul li a {
-            font-size: 14px;
+
+        .home-img .img-box::after {
+            animation-delay: -5s;
         }
-    }
-</style>
+
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .home-img .img-box .img-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            border-radius: 50%;
+            border: 1px solid #000000;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .home-img .img-box .img-item img {
+            position: absolute;
+            top: 15px;
+            display: block;
+            width: 180%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+        }
+
+        /* Lista rápida de projetos visível apenas no celular */
+        .mobile-projects {
+            display: none;
+        }
+
+        .bars-animation {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bars-animation .bar {
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            transform: translateY(-100%);
+            animation: show-bars .5s ease-in-out forwards;
+            animation-delay: calc(.1s * var(--i));
+        }
+
+        @keyframes show-bars {
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        /* Responsividade para Tablets e Celulares */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 4%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                background: rgba(0, 0, 0, 0.92);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid rgba(255, 7, 58, 0.25);
+            }
+
+            .navbar .logo {
+                font-size: 22px;
+                padding-left: 4px;
+            }
+
+            .navbar ul {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                gap: 8px;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+
+            .navbar ul::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar ul li {
+                margin-left: 0;
+                flex-shrink: 0;
+            }
+
+            .navbar ul li a {
+                display: inline-block;
+                font-size: 13.5px;
+                padding: 6px 12px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+            }
+
+            .navbar ul li.active a {
+                border-color: rgba(255, 7, 58, 0.65);
+                background: rgba(255, 7, 58, 0.14);
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                justify-content: flex-start;
+                text-align: center;
+                gap: 20px;
+                min-height: auto;
+                padding: 108px 5% 36px;
+            }
+
+            .home-info {
+                width: 100%;
+            }
+
+            .home-info h1 {
+                font-size: 34px;
+            }
+
+            .home-info h2 {
+                font-size: 18px;
+                margin-top: 4px;
+            }
+
+            .home-img .img-box {
+                width: 190px;
+                height: 190px;
+                max-width: 190px;
+                max-height: 190px;
+                margin-bottom: 4px;
+            }
+
+            .mobile-projects {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 24px;
+                text-align: left;
+            }
+
+            .mobile-projects-title {
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #ff073a;
+                margin-bottom: 2px;
+            }
+
+            .mobile-project-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 14px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 7, 58, 0.35);
+                font-size: 14px;
+                font-weight: 500;
+                transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            }
+
+            .mobile-project-card:active {
+                transform: scale(0.99);
+                background: rgba(255, 7, 58, 0.16);
+                border-color: #ff073a;
+            }
+
+            .mobile-project-card span.arrow {
+                color: #ff073a;
+                font-weight: 700;
+            }
+        }
+
+        /* Ajuste fino para celulares muito pequenos */
+        @media (max-width: 380px) {
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .home-info h1 {
+                font-size: 29px;
+            }
+
+            .home-info h2 {
+                font-size: 16px;
+            }
+
+            .home-img .img-box {
+                width: 165px;
+                height: 165px;
+                max-width: 165px;
+                max-height: 165px;
+            }
+        }
+    </style>
+</head>
 <body>
     <nav class="navbar">
-        <a href="#" class="logo ">Portfólio</a>
+        <a href="#" class="logo">Portfólio</a>
         <ul>
             <li class="active"><a href="#">Home</a></li>
             <li><a href="#">About</a></li>
-            <li><a href="https://alexcorvete.github.io/LivroEnoque/" target="_blank">O Livro de Enoque</a></li>
-            <li><a href="https://alexcorvete.github.io/EpicFury/" target="_blank">Epic Fury</a></li>
-            <li><a href="https://alexcorvete.github.io/The-Marked-Knight/" target="_blank">The Marked Knight</a></li>
-            <li><a href="https://alexcorvete.github.io/CemiteriodeFerro/" target="_blank">Cemitério de Ferro</a></li>
+            <li><a href="https://alexcorvete.github.io/LivroEnoque/" target="_blank" rel="noopener noreferrer">O Livro de Enoque</a></li>
+            <li><a href="https://alexcorvete.github.io/EpicFury/" target="_blank" rel="noopener noreferrer">Epic Fury</a></li>
+            <li><a href="https://alexcorvete.github.io/The-Marked-Knight/" target="_blank" rel="noopener noreferrer">The Marked Knight</a></li>
+            <li><a href="https://alexcorvete.github.io/CemiteriodeFerro/" target="_blank" rel="noopener noreferrer">Cemitério de Ferro</a></li>
+            <li><a href="https://alexcorvete.github.io/PelaCruzEscarlate/" target="_blank" rel="noopener noreferrer">Pela Cruz Escarlate</a></li>
         </ul>
     </nav>
+
     <div class="bars-animation">
         <div class="bar" style="--i:6;"></div>
         <div class="bar" style="--i:5;"></div>
@@ -228,7 +362,32 @@
         <div class="home-info">
             <h1>Alex Corvete</h1>
             <h2>Eu sou um desenvolvedor aprendiz</h2>
+
+            <div class="mobile-projects" aria-label="Projetos no celular">
+                <div class="mobile-projects-title">Projetos</div>
+                <a class="mobile-project-card" href="https://alexcorvete.github.io/PelaCruzEscarlate/" target="_blank" rel="noopener noreferrer">
+                    <span>Pela Cruz Escarlate</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a class="mobile-project-card" href="https://alexcorvete.github.io/LivroEnoque/" target="_blank" rel="noopener noreferrer">
+                    <span>O Livro de Enoque</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a class="mobile-project-card" href="https://alexcorvete.github.io/EpicFury/" target="_blank" rel="noopener noreferrer">
+                    <span>Epic Fury</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a class="mobile-project-card" href="https://alexcorvete.github.io/The-Marked-Knight/" target="_blank" rel="noopener noreferrer">
+                    <span>The Marked Knight</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a class="mobile-project-card" href="https://alexcorvete.github.io/CemiteriodeFerro/" target="_blank" rel="noopener noreferrer">
+                    <span>Cemitério de Ferro</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
         </div>
+
         <div class="home-img">
             <div class="img-box">
                 <div class="img-item">
