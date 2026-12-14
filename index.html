@@ -84,12 +84,16 @@
             justify-content: space-between;
             gap: 50px;
             min-height: 100vh;
-            padding: 80px 9% 40px;
+            padding: 90px 9% 40px;
             color: #ffffff;
             visibility: hidden;
             opacity: 0;
             animation: show-content 1.5s linear forwards;
             animation-delay: 1s;
+        }
+
+        .home-info {
+            max-width: 560px;
         }
 
         .home-info h1 {
@@ -102,6 +106,94 @@
             font-size: 32px;
             font-weight: 500;
             margin-top: 6px;
+        }
+
+        /* ================= CARD DE APOIO PIX ================= */
+        .pix-card {
+            margin-top: 28px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 7, 58, 0.35);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 470px;
+        }
+
+        .pix-qr-box {
+            flex-shrink: 0;
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 10px;
+            border: 2px solid #ff073a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .pix-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .pix-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #ff073a;
+        }
+
+        .pix-details p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.45;
+        }
+
+        .pix-owner {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .pix-copy-btn {
+            margin-top: 4px;
+            align-self: flex-start;
+            background: #ff073a;
+            color: #ffffff;
+            border: 1px solid #ff073a;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(255, 7, 58, 0.35);
+        }
+
+        .pix-copy-btn:hover {
+            background: #e00633;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 7, 58, 0.55);
+        }
+
+        .pix-copy-btn.copied {
+            background: #14804a;
+            border-color: #1fb86b;
+            box-shadow: 0 4px 14px rgba(31, 184, 107, 0.4);
         }
 
         .home-img .img-box {
@@ -246,11 +338,12 @@
                 text-align: center;
                 gap: 20px;
                 min-height: auto;
-                padding: 108px 5% 36px;
+                padding: 108px 5% 42px;
             }
 
             .home-info {
                 width: 100%;
+                max-width: 100%;
             }
 
             .home-info h1 {
@@ -309,6 +402,31 @@
             .mobile-project-card span.arrow {
                 color: #ff073a;
                 font-weight: 700;
+            }
+
+            .pix-card {
+                flex-direction: column;
+                text-align: center;
+                max-width: 100%;
+                margin-top: 24px;
+                padding: 18px 16px;
+            }
+
+            .pix-qr-box {
+                width: 148px;
+                height: 148px;
+            }
+
+            .pix-details {
+                align-items: center;
+                text-align: center;
+            }
+
+            .pix-copy-btn {
+                align-self: center;
+                width: 100%;
+                max-width: 260px;
+                padding: 10px 16px;
             }
         }
 
@@ -386,6 +504,21 @@
                     <span class="arrow">→</span>
                 </a>
             </div>
+
+            <!-- Bloco de Doação via PIX -->
+            <div class="pix-card" aria-label="Apoie os projetos via PIX">
+                <div class="pix-qr-box">
+                    <img src="recursos/codigopix.png" alt="QR Code PIX para doação">
+                </div>
+                <div class="pix-details">
+                    <span class="pix-tag">Apoie os Projetos • PIX</span>
+                    <p>Curtiu as óperas rock e os jogos? Contribua via QR Code ou copie o código PIX abaixo.</p>
+                    <span class="pix-owner">Alexsandro Zelmer Pontes</span>
+                    <button type="button" class="pix-copy-btn" id="copyPixBtn">
+                        Copiar PIX Copia e Cola
+                    </button>
+                </div>
+            </div>
         </div>
 
         <div class="home-img">
@@ -396,5 +529,46 @@
             </div>
         </div>
     </section>
+
+    <script>
+        const pixPayload = "00020126430014br.gov.bcb.pix0111034884299620206Doacao5204000053039865802BR5924ALEXSANDRO ZELMER PONTES6009ARAUCARIA62290525hUxkApwEyrmyqR5vveUdeayAY630436D0";
+        const copyPixBtn = document.getElementById("copyPixBtn");
+        let copyTimer = null;
+
+        function showCopiedState() {
+            copyPixBtn.textContent = "✓ Código PIX copiado!";
+            copyPixBtn.classList.add("copied");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copyPixBtn.textContent = "Copiar PIX Copia e Cola";
+                copyPixBtn.classList.remove("copied");
+            }, 2500);
+        }
+
+        copyPixBtn.addEventListener("click", () => {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(pixPayload).then(showCopiedState).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        });
+
+        function fallbackCopy() {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = pixPayload;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showCopiedState();
+            } catch (err) {
+                prompt("Copie o código PIX abaixo:", pixPayload);
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
 </body>
 </html>
